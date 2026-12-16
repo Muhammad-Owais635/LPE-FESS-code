@@ -4,7 +4,7 @@
 
 ## Overview
 
-This repository contains the code for a machine learning pipeline designed to detect and classify social media bots (or a related classification task) using Twitter user data. The pipeline covers the full workflow — from raw feature extraction through feature selection to final model training and evaluation.
+This repository contains the code for a machine learning pipeline designed to detect social media bots using Twitter user data. The pipeline covers the full workflow — from raw feature extraction through feature selection to final model training and evaluation.
 
 The code is organized into three Jupyter notebooks, each representing a distinct stage of the pipeline.
 
@@ -76,6 +76,8 @@ This notebook takes the extracted feature set and applies a comprehensive multi-
 | **Bhattacharyya Distance** | Statistical distance measuring the overlap between two class distributions |
 | **Symmetric KL Divergence** | Information-theoretic divergence between class probability distributions (estimated via KDE) |
  
+All filters and scores are computed on the **TwiBot-22 training set only**. The resulting 65 features (51 textual and 14 profile-based) are used for all three datasets.
+ 
 Each metric is normalized to a [0, 1] range and averaged into a single **Combined Score** per feature. Features are then assigned to one of three tiers:
  
 | Tier | Combined Score | Action |
@@ -86,7 +88,7 @@ Each metric is normalized to a [0, 1] range and averaged into a single **Combine
  
 Cohen's d effect size is also labelled per feature as: **Large** (d ≥ 0.8), **Medium** (0.5 ≤ d < 0.8), **Small** (0.2 ≤ d < 0.5), or **Negligible** (d < 0.2).
  
-**Output:** A ranked feature table with Combined Scores, tier labels, and effect sizes — used to select the final feature subset for model training.
+**Output:** A ranked feature table with Combined Scores, tier labels, and effect sizes — used to select the top 51 textual and top 14 profile-based features for model training.
  
 ---
 
@@ -96,7 +98,7 @@ Cohen's d effect size is also labelled per feature as: **Large** (d ≥ 0.8), **
 This notebook loads the feature dataset, preprocesses it, trains multiple ML classifiers, evaluates them, and generates SHAP explainability plots for the best-performing model.
  
 #### Data Splitting
-The dataset is split into **80% training / 20% test** using stratified sampling to preserve the class distribution across both sets.
+The dataset is split into **80% training / 20% test** using stratified sampling (random seed 42) to preserve the class distribution across both sets. The split is made before feature selection.
  
 #### Preprocessing Pipeline
 All statistics are computed **exclusively on the training set** and then applied to the test set to prevent data leakage:
@@ -110,7 +112,7 @@ All statistics are computed **exclusively on the training set** and then applied
 | **Standard Scaling** | Zero mean, unit variance | `StandardScaler` fit on train, transform applied to both sets |
  
 #### Class Imbalance Handling
-The imbalance ratio (majority / minority class) is computed from the training set and passed as `scale_pos_weight` to gradient boosting models. Other models use `class_weight="balanced"`.
+The ratio of negative (human) to positive (bot) samples is computed from the training set and passed as `scale_pos_weight` to the gradient boosting models. Other models use `class_weight="balanced"`.
  
 #### Models Trained
  
@@ -131,11 +133,11 @@ Each model is evaluated in two stages:
 **Stage 1 — Stratified 5-Fold Cross-Validation** (on training data only):
 - Metrics: PR-AUC (mean ± std) and ROC-AUC (mean ± std)
 **Stage 2 — Held-Out Test Set Evaluation** (after final fit on full training data):
-- Threshold tuning via the Precision-Recall curve (threshold that maximises Bot-F1)
+- Fixed decision threshold of 0.5 (no threshold tuning)
 - Metrics reported: PR-AUC, ROC-AUC, MCC, Bot-F1, Accuracy, Macro-Precision, Macro-Recall, Macro-F1
 - Full confusion matrix (TN, FP, FN, TP)
 #### SHAP Explainability (Best Model Only)
-After identifying the best model by Test Bot-F1, four SHAP visualizations are generated:
+After identifying the best model by mean cross-validation PR-AUC on the training set, four SHAP visualizations are generated:
  
 | Plot | Description |
 |---|---|
