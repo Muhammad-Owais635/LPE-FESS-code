@@ -16,8 +16,36 @@ The code is organized into three Jupyter notebooks, each representing a distinct
 ├── Feature_Extraction_LPE_FESS.ipynb   # Stage 1: Feature extraction
 ├── Feature_Selection_LPE_FESS.ipynb    # Stage 2: Feature selection
 ├── Ml_Training_LPE_FESS.ipynb          # Stage 3: ML model training & evaluation
+├── slang.txt                           # Slang word list
+├── NRC-Emotion-Lexicon-Wordlevel-v0.92.txt   # NRC word-emotion lexicon
+├── User ID files                       # User IDs for TwiBot-20, TwiBot-22 and Cresci-2017
 └── README.md
 ```
+
+---
+
+## Data and Resource Files
+
+### Lexical resources
+
+These files support the textual feature extraction in Stage 1 (`Feature_Extraction_LPE_FESS.ipynb`).
+
+| File | Description |
+|---|---|
+| `slang.txt` | List of slang terms used to extract slang-related features from tweets |
+| `NRC-Emotion-Lexicon-Wordlevel-v0.92.txt` | NRC Word-Emotion Association Lexicon (EmoLex), which links English words to eight emotions (anger, anticipation, disgust, fear, joy, sadness, surprise, trust) and two sentiments (negative, positive) |
+
+### Dataset user IDs
+
+The repository provides the user IDs for all three datasets used in this work:
+
+| Dataset | Content provided | Reference |
+|---|---|---|
+| **TwiBot-20** | User IDs | Feng et al., 2021 |
+| **TwiBot-22** | User IDs | Feng et al., 2022 |
+| **Cresci-2017** | User IDs | Cresci et al., 2017 |
+
+> **Note:** Only user IDs are provided. The profile metadata and tweets needed to run the full pipeline must be obtained from the original dataset providers.
 
 ---
 
@@ -150,6 +178,17 @@ pip install -r requirements.txt
 ## License
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+The MIT License covers the code only. The NRC Emotion Lexicon and the TwiBot-20, TwiBot-22 and Cresci-2017 datasets remain subject to the terms of their original providers.
+
+---
+
+## References
+
+- S. M. Mohammad and P. D. Turney, "Crowdsourcing a Word-Emotion Association Lexicon," *Computational Intelligence*, 2013.
+- S. Feng et al., "TwiBot-20: A Comprehensive Twitter Bot Detection Benchmark," *CIKM*, 2021.
+- S. Feng et al., "TwiBot-22: Towards Graph-Based Twitter Bot Detection," *NeurIPS*, 2022.
+- S. Cresci et al., "The Paradigm-Shift of Social Spambots: Evidence, Theories, and Tools for the Arms Race," *WWW Companion*, 2017.
 
 
 ---
