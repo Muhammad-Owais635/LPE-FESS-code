@@ -1,12 +1,10 @@
 cff-version: 1.1.0
-message: "If you use this Code, please cite it as below."
+message: "If you use this code, please cite it as below."
 authors:
   - family-names: Owais
     given-names: Muhammad
-title: "Muhammad-Owais635/LPE-FESS-code: v1.0-LPE-FESS-code"
+title: "LPE-FESS-code"
 version: v1.0
-doi: 10.5281/zenodo.20191227
 date-released: 2026-05-15
-url: "https://zenodo.org/records/20191227"
 license: MIT
 repository-code: "https://github.com/Muhammad-Owais635/LPE-FESS-code"
