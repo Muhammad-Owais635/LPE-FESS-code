@@ -1,0 +1,12 @@
+[
+  "reputation",
+  "following_to_followers_gap",
+  "profile_completeness_score",
+  "followers_x_inv_friends",
+  "followers_count",
+  "followers_friends_ratio",
+  "listed_count",
+  "friends_x_inv_listed",
+  "tweets_per_day_x_followers",
+  "label"
+]

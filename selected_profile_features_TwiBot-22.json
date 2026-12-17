@@ -1,0 +1,17 @@
+[
+  "profile_completeness_score",
+  "profile_char_entropy",
+  "reputation",
+  "account_age_days",
+  "profile_description_length",
+  "bio_unique_word_ratio",
+  "bio_sentence_count",
+  "statuses_count",
+  "followers_count",
+  "bio_avg_word_length",
+  "listed_count",
+  "geo_enabled_flag",
+  "tweets_per_day_x_followers",
+  "bio_fraction_lowercase",
+  "label"
+]
